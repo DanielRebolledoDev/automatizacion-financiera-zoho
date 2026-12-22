@@ -7,8 +7,12 @@ import {
 import { PaymentMode } from '@prisma/client';
 import { isValidRut, normalizeRut } from '../../common/utils/rut.util';
 import { CUSTOMER_DATA_PROVIDER } from '../customer-data/customer-data.constants';
-import type { CustomerDataProvider } from '../customer-data/interfaces/customer-data-provider.interface';
+import type {
+  CustomerDataProvider,
+  PaymentExpressDebtSummary,
+} from '../customer-data/interfaces/customer-data-provider.interface';
 import { PaymentsService } from '../payments/payments.service';
+import { DebtQueryMetricsService } from './debt-query-metrics.service';
 import { PaymentExpressRutDto } from './dto/payment-express-rut.dto';
 
 @Injectable()
@@ -17,6 +21,7 @@ export class PaymentExpressService {
     @Inject(CUSTOMER_DATA_PROVIDER)
     private readonly customerDataProvider: CustomerDataProvider,
     private readonly paymentsService: PaymentsService,
+    private readonly metrics?: DebtQueryMetricsService,
   ) {}
 
   async getSummary(paymentExpressRutDto: PaymentExpressRutDto) {
@@ -24,10 +29,24 @@ export class PaymentExpressService {
       paymentExpressRutDto.rut,
     );
 
-    const summary =
-      await this.customerDataProvider.getPaymentExpressSummaryByRut(
-        normalizedRut,
-      );
+    // Solo el resumen solicitado por el cliente. payDebt revalida por separado.
+    const startedAt = new Date();
+    let summary: PaymentExpressDebtSummary | null;
+    try {
+      summary =
+        await this.customerDataProvider.getPaymentExpressSummaryByRut(
+          normalizedRut,
+        );
+    } catch (error) {
+      this.metrics?.record(normalizedRut, 'ERROR', startedAt);
+      throw error;
+    }
+
+    this.metrics?.record(
+      normalizedRut,
+      !summary ? 'NOT_FOUND' : summary.totalDebt > 0 ? 'WITH_DEBT' : 'NO_DEBT',
+      startedAt,
+    );
 
     if (!summary) {
       throw new NotFoundException(

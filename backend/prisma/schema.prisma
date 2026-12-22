@@ -210,3 +210,21 @@ model PaymentEvent {
   @@index([processed])
   @@map("payment_events")
 }
+
+enum DebtQueryOutcome {
+  WITH_DEBT
+  NO_DEBT
+  NOT_FOUND
+  ERROR
+}
+
+// Una fila por consulta pública válida. No guarda el RUT ni el importe.
+model DebtQuery {
+  id       BigInt           @id @default(autoincrement())
+  dayChile DateTime         @map("day_chile") @db.Date
+  rutTag   String           @map("rut_tag") @db.Char(64)
+  outcome  DebtQueryOutcome
+
+  @@index([dayChile, rutTag, outcome], map: "debt_queries_day_tag_outcome_idx")
+  @@map("debt_queries")
+}
