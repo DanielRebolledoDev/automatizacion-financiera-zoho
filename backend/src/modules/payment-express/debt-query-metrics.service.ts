@@ -2,12 +2,14 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { DebtQueryOutcome } from '@prisma/client';
 import { createHmac } from 'node:crypto';
+import { protectQuery, queryRutKey } from '../../common/utils/query-rut.util';
 import { PrismaService } from '../../prisma/prisma.service';
 
 @Injectable()
 export class DebtQueryMetricsService {
   private readonly logger = new Logger(DebtQueryMetricsService.name);
   private readonly key?: Buffer;
+  private readonly accessKey: Buffer | null;
   private dayFormatter?: Intl.DateTimeFormat;
   private inFlight = 0;
   private warnAfter = 0;
@@ -16,6 +18,7 @@ export class DebtQueryMetricsService {
     private readonly prisma: PrismaService,
     config: ConfigService,
   ) {
+    this.accessKey = queryRutKey(config);
     const raw = config.get<unknown>('DEBT_QUERY_METRICS_KEY');
     if (!raw) return;
     if (typeof raw !== 'string' || !/^[a-fA-F0-9]{64}$/.test(raw)) {
@@ -68,8 +71,15 @@ export class DebtQueryMetricsService {
       .update(normalizedRut.replace(/^0+(?=\d)/, ''))
       .digest('hex');
 
+    const base = { dayChile, rutTag, outcome };
+    const data = this.accessKey
+      ? {
+          ...base,
+          ...protectQuery(this.accessKey, normalizedRut, base, startedAt),
+        }
+      : base;
     await this.prisma.debtQuery.create({
-      data: { dayChile, rutTag, outcome },
+      data,
       select: { id: true },
     });
   }

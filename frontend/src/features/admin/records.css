@@ -1,0 +1,170 @@
+.pe-filters,
+.pe-paging,
+.pe-filters label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pe-filters {
+  padding: 0 24px 19px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.pe-filters label,
+.pe-filters select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #d8e2ea;
+  border-radius: 10px;
+  background: white;
+  color: #284762;
+  font: inherit;
+}
+.pe-filters label {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.pe-filters label:focus-within {
+  outline: 2px solid var(--blue);
+}
+.pe-filters input {
+  color: var(--ink);
+  width: 100%;
+  font: inherit;
+  border: none;
+  outline: none;
+  background: transparent;
+  min-width: 0;
+}
+.pe-filters input::placeholder {
+  color: #607489;
+}
+.pe-filters small {
+  font-size: 12px;
+  margin-left: auto;
+}
+.pe-admin .pe-filters button.pe-search {
+  border-radius: 10px;
+  color: white;
+  background: #184369;
+  padding: 0 21px;
+  height: 42px;
+  font-weight: 600;
+}
+.pe-admin .pe-filters button.pe-search:hover {
+  background: #126a9d;
+}
+.pe-paging {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding: 11px 20px;
+  justify-content: flex-end;
+}
+.pe-paging > span {
+  margin-right: auto;
+}
+.pe-records .pe-table :is(th, td) {
+  padding-inline: 14px;
+}
+.pe-records .pe-table td > div {
+  overflow-wrap: anywhere;
+}
+.pe-admin .pe-records button.pe-ref:not(.MuiButtonBase-root) {
+  gap: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 170px;
+}
+.pe-ref svg {
+  flex-shrink: 0;
+}
+.pe-record-detail {
+  font-size: 14px;
+  color: #19354e;
+  overflow-wrap: anywhere;
+}
+.pe-record-detail > strong {
+  font-size: 26px;
+}
+.pe-record-detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 18px 0;
+  border-block: 1px solid #dce6ec;
+}
+.pe-record-detail dt {
+  color: #506780;
+}
+.pe-record-detail dd {
+  text-align: right;
+  font-weight: 600;
+  margin: 0;
+}
+.pe-record-detail h3 {
+  font-size: 15px;
+}
+.pe-record-detail > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+  gap: 12px;
+}
+.pe-local-info {
+  padding: 15px;
+  color: #214867;
+  background: #edf6fc;
+  border-radius: 10px;
+  font-size: 13px;
+}
+@media (max-width: 1250px) {
+  .pe-records .pe-table :is(th, td) {
+    padding-inline: 9px;
+  }
+  .pe-records .pe-table th {
+    white-space: normal;
+  }
+}
+@media (max-width: 730px), (min-width: 900px) and (max-width: 1080px) {
+  .pe-panel.pe-records .pe-table.pe-small td {
+    padding: 5px 0;
+    gap: 10px;
+  }
+  .pe-records .pe-table td > div {
+    text-align: right;
+    max-width: 60%;
+  }
+  .pe-records .pe-panel-title {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .pe-admin .pe-records button.pe-ref:not(.MuiButtonBase-root) {
+    text-align: right;
+  }
+}
+@media (max-width: 570px) {
+  .pe-filters {
+    padding: 0 16px 15px;
+    gap: 8px;
+  }
+  .pe-filters select,
+  .pe-filters label {
+    width: 100%;
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  .pe-filters small {
+    margin: 0;
+    font-size: 11px;
+  }
+  .pe-filters .pe-search {
+    flex: 1;
+  }
+  .pe-record-detail dl {
+    font-size: 12px;
+    grid-template-columns: 40% 1fr;
+  }
+}
