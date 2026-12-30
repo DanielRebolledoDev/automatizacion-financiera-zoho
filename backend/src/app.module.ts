@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { AdminAuthModule } from './modules/admin-auth/admin-auth.module';
+import { AdminDashboardModule } from './modules/admin-dashboard/admin-dashboard.module';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { validate } from './config/env.validation';
@@ -33,6 +35,8 @@ import { CustomerDataModule } from './modules/customer-data/customer-data.module
       ],
     }),
     PrismaModule,
+    AdminAuthModule,
+    AdminDashboardModule,
     HealthModule,
     CustomersModule,
     DocumentsModule,
